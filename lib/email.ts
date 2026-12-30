@@ -1,4 +1,4 @@
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 import type { Attendance, Rsvp } from "@/generated/prisma/client";
 import { emailEventValue, eventDetails } from "@/lib/event-details";
 
@@ -23,14 +23,20 @@ function attendanceLabel(attendance: Attendance) {
 }
 
 export async function sendRsvpConfirmation(rsvp: RsvpEmailData) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
+  const user = process.env.GMAIL_USER;
+  const appPassword = process.env.GMAIL_APP_PASSWORD;
 
-  if (!apiKey || !from) {
-    throw new Error("Resend email settings are not configured.");
+  if (!user || !appPassword) {
+    throw new Error("Gmail email settings are not configured.");
   }
 
-  const resend = new Resend(apiKey);
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user,
+      pass: appPassword.replace(/\s/g, ""),
+    },
+  });
   const greetingName = escapeHtml(rsvp.name);
   const details = [
     [
@@ -68,8 +74,8 @@ export async function sendRsvpConfirmation(rsvp: RsvpEmailData) {
     "",
     "With love, the family",
   ].join("\n");
-  const { error } = await resend.emails.send({
-    from,
+  const result = await transporter.sendMail({
+    from: `The Golden Years <${user}>`,
     to: rsvp.email,
     subject,
     text,
@@ -87,7 +93,7 @@ export async function sendRsvpConfirmation(rsvp: RsvpEmailData) {
     `,
   });
 
-  if (error) {
-    throw new Error(error.message);
+  if (result.rejected.length > 0) {
+    throw new Error("Gmail rejected the RSVP recipient.");
   }
 }
