@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Attendance {
+  ACCEPTED
+  DECLINED
+}
+
+enum EmailStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model Rsvp {
+  id                    String      @id @default(cuid())
+  name                  String
+  email                 String
+  attendance            Attendance
+  guestCount            Int
+  notes                 String      @default("")
+  confirmationEmail     EmailStatus @default(PENDING)
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  @@index([createdAt])
+  @@index([confirmationEmail])
+}

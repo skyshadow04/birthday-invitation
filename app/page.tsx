@@ -1,5 +1,6 @@
 import Image from "next/image";
 import RsvpForm from "./rsvp-form";
+import { eventDetails } from "@/lib/event-details";
 
 const photos = {
   hero: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85",
@@ -32,9 +33,9 @@ export default function Home() {
           <h1>A lifetime of love.<br />Two beautiful<br /><em>milestones.</em></h1>
           <p className="hero-intro">Some moments are made even more special when celebrated together. Please join us as we honor two of our favorite people.</p>
           <div className="birthday-pair" aria-label="Celebrating 60 and 70 years">
-            <div className="birthday-age"><span>Mom</span><strong>60</strong><small>and wonderful</small></div>
+            <div className="birthday-age"><span>{eventDetails.momName}</span><strong>60</strong><small>and wonderful</small></div>
             <span className="age-divider" aria-hidden="true">&</span>
-            <div className="birthday-age"><span>Dad</span><strong>70</strong><small>and thriving</small></div>
+            <div className="birthday-age"><span>{eventDetails.dadName}</span><strong>70</strong><small>and thriving</small></div>
           </div>
           <a href="#details" className="text-link">Come celebrate with us <span aria-hidden="true">↓</span></a>
         </div>
@@ -77,17 +78,17 @@ export default function Home() {
           <div className="detail-list">
             <div className="detail-row">
               <span className="detail-number">01</span>
-              <div><span className="detail-label">When</span><strong>[Add celebration date]</strong><small>[Add day of the week]</small></div>
+              <div><span className="detail-label">When</span><strong>{eventDetails.date}</strong><small>{eventDetails.day}</small></div>
               <span className="detail-icon" aria-hidden="true">✳</span>
             </div>
             <div className="detail-row">
               <span className="detail-number">02</span>
-              <div><span className="detail-label">What time</span><strong>[Add start time]</strong><small>[Add end time, if known]</small></div>
+              <div><span className="detail-label">What time</span><strong>{eventDetails.time}</strong><small>{eventDetails.endTime}</small></div>
               <span className="detail-icon" aria-hidden="true">◷</span>
             </div>
             <div className="detail-row">
               <span className="detail-number">03</span>
-              <div><span className="detail-label">Where</span><strong>[Add venue name]</strong><small>[Add street address]</small></div>
+              <div><span className="detail-label">Where</span><strong>{eventDetails.venue}</strong><small>{eventDetails.address}</small></div>
               <span className="detail-icon" aria-hidden="true">⌖</span>
             </div>
           </div>
@@ -96,7 +97,7 @@ export default function Home() {
             <span>Come as you are.<br />Leave with a full heart.</span>
           </div>
         </div>
-        <div className="dress-note"><span aria-hidden="true">✳</span> The dress code is <strong>[Add dress code]</strong> <span aria-hidden="true">✳</span></div>
+        <div className="dress-note"><span aria-hidden="true">✳</span> The dress code is <strong>{eventDetails.dressCode}</strong> <span aria-hidden="true">✳</span></div>
       </section>
 
       <section className="rsvp-section section-pad" id="rsvp">
@@ -110,14 +111,15 @@ export default function Home() {
           <p className="eyebrow"><Sparkle /> We hope you can make it</p>
           <h2>Save a place<br />at the <em>table.</em></h2>
           <p className="rsvp-intro">Please let us know if you’ll be joining the celebration. We can’t wait to see you.</p>
+          <p className="rsvp-privacy">Your email will only be used to confirm your RSVP and share celebration details.</p>
           <RsvpForm />
-          <p className="rsvp-deadline">Kindly reply by <strong>[Add RSVP deadline]</strong></p>
+          <p className="rsvp-deadline">Kindly reply by <strong>{eventDetails.rsvpDeadline}</strong></p>
         </div>
       </section>
 
       <footer className="site-footer">
         <span className="footer-mark">60 <i>&</i> 70</span>
-        <p>Made with love, for Mom & Dad.</p>
+        <p>Made with love, for {eventDetails.momName} & {eventDetails.dadName}.</p>
         <a href="#home">Back to the top ↑</a>
       </footer>
     </main>

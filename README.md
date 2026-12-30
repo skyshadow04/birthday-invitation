@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Golden Years birthday invitation
 
-## Getting Started
+A Next.js invitation for Mom's 60th and Dad's 70th birthdays. RSVPs are stored in Neon PostgreSQL, confirmation emails are sent through Resend, and the private dashboard is available at `/admin`.
 
-First, run the development server:
+## Set up the services
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. **Neon:** Create a project and copy its connection strings. Put the pooled connection string in `DATABASE_URL` and the direct connection string in `DIRECT_DATABASE_URL`. Keep both private.
+2. **Resend:** Create an API key and verify the sending domain used for `RESEND_FROM_EMAIL`. This app sends mail through Resend's API, so no SMTP host or SMTP password is needed.
+3. Copy `.env.example` to `.env`. Add the database URLs, Resend settings, and a long unique `ADMIN_PASSWORD`. Replace `ADMIN_SESSION_SECRET` with a random value of at least 32 characters. Keep `.env` private and never commit it.
+4. Replace the event placeholders in `.env` with the names, date, time, venue, address, dress code, and RSVP deadline. These details appear on both the invitation and confirmation email.
+
+Generate a session secret in PowerShell:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Initialize and run
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm install
+npm run db:generate
+npm run db:migrate
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) for the invitation and [http://localhost:3000/admin](http://localhost:3000/admin) for the password-protected RSVP dashboard. The dashboard lists attendance, guest counts, notes, confirmation email status, and lets you resend an event-details email or download a CSV.
 
-## Learn More
+For production, set the same environment variables in the hosting provider, run `npm run db:deploy` as the deployment migration step, then build with `npm run build`. Keep the admin password and database/API credentials in the hosting provider's secret environment settings.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Guest confirmation emails are sent automatically after the RSVP is saved. If sending fails, the response stays in the dashboard and its email can be retried there.
