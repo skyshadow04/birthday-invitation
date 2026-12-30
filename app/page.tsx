@@ -1,10 +1,10 @@
 import Image from "next/image";
 import RsvpForm from "./rsvp-form";
+import StoryGallery from "./story-gallery";
 import { eventDetails } from "@/lib/event-details";
 
 const photos = {
   hero: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85",
-  family: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85",
   detail: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85",
 };
 
@@ -54,15 +54,12 @@ export default function Home() {
       </section>
 
       <section className="story-section section-pad" id="story">
-        <div className="story-photo-frame">
-          <Image src={photos.family} alt="Sample family celebrating together, replace with your family photo" width={1000} height={850} loading="lazy" />
-          <div className="photo-label">Our favorite people, our favorite memories</div>
-        </div>
+        <StoryGallery />
         <div className="story-copy">
           <p className="eyebrow eyebrow-dark"><Sparkle /> The best is yet to come</p>
           <h2>All the years.<br />All the <em>memories.</em></h2>
           <p>For all the laughter, the lessons, the love, and every little thing that makes them who they are—we’re bringing everyone together for one unforgettable celebration.</p>
-          <p>It wouldn’t be the same without you there.</p>
+          <p>Browse the family album and open any photo for a closer look. It wouldn’t be the same without you there.</p>
           <div className="signature">With love, <span>the family</span></div>
           <div className="story-flower" aria-hidden="true">✳</div>
         </div>

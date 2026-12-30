@@ -5,9 +5,10 @@ A Next.js invitation for Mom's 60th and Dad's 70th birthdays. RSVPs are stored i
 ## Set up the services
 
 1. **Neon:** Create a project and copy its connection strings. Put the pooled connection string in `DATABASE_URL` and the direct connection string in `DIRECT_DATABASE_URL`. Keep both private.
-2. **Gmail:** Enable 2-Step Verification on the Google account, then create an App Password in the account's security settings. Set the account address as `GMAIL_USER` and the App Password as `GMAIL_APP_PASSWORD`. This app sends through Gmail SMTP using Nodemailer; do not use your normal Google password.
-3. Copy `.env.example` to `.env`. Add the database URLs, Gmail settings, and a long unique `ADMIN_PASSWORD`. Replace `ADMIN_SESSION_SECRET` with a random value of at least 32 characters. Keep `.env` private and never commit it.
-4. Replace the event placeholders in `.env` with the names, date, time, venue, address, dress code, and RSVP deadline. These details appear on both the invitation and confirmation email.
+2. **Vercel Blob:** Connect the public Blob store to this Vercel project. The story gallery lists images under the `Images/homepage/` prefix. New uploads appear the next time the invitation page loads; no code change or redeploy is needed. For local development, set `BLOB_READ_WRITE_TOKEN` in `.env`; in Vercel, connect the store to the Production and Preview environments.
+3. **Gmail:** Enable 2-Step Verification on the Google account, then create an App Password in the account's security settings. Set the account address as `GMAIL_USER` and the App Password as `GMAIL_APP_PASSWORD`. This app sends through Gmail SMTP using Nodemailer; do not use your normal Google password.
+4. Copy `.env.example` to `.env`. Add the database URLs, Blob token, Gmail settings, and a long unique `ADMIN_PASSWORD`. Replace `ADMIN_SESSION_SECRET` with a random value of at least 32 characters. Keep `.env` private and never commit it.
+5. Replace the event placeholders in `.env` with the names, date, time, venue, address, dress code, and RSVP deadline. These details appear on both the invitation and confirmation email.
 
 Generate a session secret in PowerShell:
 
