@@ -1066,6 +1066,163 @@ h2 em {
   transition: color 180ms ease;
 }
 
+.photo-upload-page {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.upload-hero {
+  padding: 92px 12.3% 82px;
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(214, 180, 109, 0.12), transparent 34%),
+    var(--forest);
+  color: var(--cream);
+  text-align: center;
+}
+
+.upload-hero .eyebrow {
+  justify-content: center;
+}
+
+.upload-hero h1 {
+  margin: 24px 0 18px;
+  font-size: clamp(48px, 6vw, 76px);
+  letter-spacing: -0.058em;
+  line-height: 1.03;
+}
+
+.upload-intro {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #d1d6cb;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.upload-primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 15px 20px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--forest-deep);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.upload-primary-link:hover {
+  background: transparent;
+  color: var(--cream);
+}
+
+.upload-primary-link span {
+  font-size: 15px;
+}
+
+.upload-sign-in-note {
+  margin: 15px 0 0;
+  color: #aab9aa;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.upload-guide {
+  padding-top: 76px;
+  padding-bottom: 84px;
+}
+
+.upload-guide > .eyebrow {
+  justify-content: center;
+}
+
+.upload-guide h2 {
+  margin: 18px 0 34px;
+  color: var(--forest);
+  font-size: clamp(40px, 5vw, 58px);
+  letter-spacing: -0.052em;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.upload-guide h2 em {
+  color: #9c895c;
+}
+
+.upload-steps {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+  border-top: 1px solid #e2dccf;
+  list-style: none;
+}
+
+.upload-step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid #e2dccf;
+}
+
+.upload-step-number {
+  padding-top: 2px;
+  color: #a48d59;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.upload-step h3 {
+  margin: 0 0 7px;
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.upload-step p {
+  max-width: 580px;
+  margin: 0;
+  color: #6d756c;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.upload-guide > .upload-primary-link {
+  display: flex;
+  width: fit-content;
+  margin: 30px auto 0;
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.upload-guide > .upload-primary-link:hover {
+  background: transparent;
+  color: var(--forest);
+}
+
+.story-upload-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #b8a574;
+  color: var(--forest);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.story-upload-link span {
+  color: #a48d59;
+  font-size: 14px;
+}
+
 .admin-gate {
   min-height: 100vh;
   display: grid;
@@ -1443,6 +1600,41 @@ h2 em {
   .nav-cta {
     padding: 10px 12px;
     font-size: 10px;
+  }
+
+  .upload-hero {
+    padding: 72px 8% 62px;
+  }
+
+  .upload-hero h1 {
+    font-size: clamp(45px, 12vw, 62px);
+  }
+
+  .upload-intro {
+    font-size: 13px;
+  }
+
+  .upload-guide {
+    padding-top: 62px;
+    padding-bottom: 68px;
+  }
+
+  .upload-guide h2 {
+    font-size: 46px;
+  }
+
+  .upload-step {
+    grid-template-columns: 36px 1fr;
+    gap: 10px;
+    padding: 19px 0;
+  }
+
+  .upload-step h3 {
+    font-size: 17px;
+  }
+
+  .upload-step p {
+    font-size: 11px;
   }
 
   .hero {

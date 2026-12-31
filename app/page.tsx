@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import RsvpForm from "./rsvp-form";
 import StoryGallery from "./story-gallery";
 import { eventDetails } from "@/lib/event-details";
@@ -60,6 +61,7 @@ export default function Home() {
           <h2>All the years.<br />All the <em>memories.</em></h2>
           <p>For all the laughter, the lessons, the love, and every little thing that makes them who they are—we’re bringing everyone together for one unforgettable celebration.</p>
           <p>Browse the family album and open any photo for a closer look. It wouldn’t be the same without you there.</p>
+          <Link className="story-upload-link" href="/upload-photos">Share up to 10 of your photos <span aria-hidden="true">↗</span></Link>
           <div className="signature">With love, <span>the family</span></div>
           <div className="story-flower" aria-hidden="true">✳</div>
         </div>
